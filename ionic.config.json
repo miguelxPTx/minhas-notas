@@ -1,0 +1,7 @@
+{
+  "name": "minhas-notas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
