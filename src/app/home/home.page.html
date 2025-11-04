@@ -1,20 +1,31 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>As minhas notas</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="segment">
+      <ion-segment-button value="TODO">TO DO</ion-segment-button>
+      <ion-segment-button value="DONE">DONE</ion-segment-button>
+    </ion-segment>
+    <ion-note slot="end" class="ion-padding-end">{{ filtered.length }} NOTAS</ion-note>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let n of filtered" (click)="openNote(n)">
+      <ion-label>
+        <h2>{{ n.title }}</h2>
+        <p>{{ n.date }} • {{ n.priority }}</p>
+      </ion-label>
+      <ion-note slot="end">{{ n.status === 'TODO' ? 'TO DO' : 'DONE' }}</ion-note>
+    </ion-item>
+  </ion-list>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openNote()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

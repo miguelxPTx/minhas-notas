@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="close()">Fechar</ion-button>
+    </ion-buttons>
+    <ion-title>Detalhe</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="delete()">Apagar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item lines="none">
+    <ion-textarea
+      auto-grow="true"
+      placeholder="Escreve a descrição..."
+      [(ngModel)]="note.description">
+    </ion-textarea>
+  </ion-item>
+
+  <ion-list inset>
+    <ion-item>
+      <ion-input
+        label="Título"
+        label-placement="stacked"
+        [(ngModel)]="note.title"
+        [readonly]="readOnly">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <!-- permitir mudar o Estado -->
+      <ion-select
+        label="Estado"
+        label-placement="stacked"
+        [(ngModel)]="note.status">
+        <ion-select-option value="TODO">TO DO</ion-select-option>
+        <ion-select-option value="DONE">DONE</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="date"
+        label="Data"
+        label-placement="stacked"
+        [(ngModel)]="note.date">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Tags"
+        label-placement="stacked"
+        placeholder="ex: casa, carro"
+        [(ngModel)]="note.tags">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-segment [(ngModel)]="note.priority">
+        <ion-segment-button value="BAIXA">BAIXA</ion-segment-button>
+        <ion-segment-button value="NORMAL">NORMAL</ion-segment-button>
+        <ion-segment-button value="CRÍTICA">CRÍTICA</ion-segment-button>
+      </ion-segment>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" type="button" (click)="save()">Gravar</ion-button>
+  </div>
+</ion-content>
